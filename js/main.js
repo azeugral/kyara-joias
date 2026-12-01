@@ -9,6 +9,7 @@
   const foto = (id, m) => `img/p/${id}${m ? '-m' : ''}.webp`;
 
   /* ---------- sacola (guardada só neste navegador) ---------- */
+  const tEl = $('[data-toast]');
   let sac = [];
   try { sac = JSON.parse(localStorage.getItem('kyara-sacola') || '[]').filter(i => P[i.id] && P[i.id].v[i.vi]); } catch (e) { sac = []; }
   const salva = () => { try { localStorage.setItem('kyara-sacola', JSON.stringify(sac)); } catch (e) {} };
@@ -40,7 +41,7 @@
   });
   const sacEl = $('[data-sacola]');
   let ultimoFoco;
-  const abreSacola = () => { ultimoFoco = document.activeElement; sacEl.hidden = false; document.body.style.overflow = 'hidden'; $('.s-cab .m-x').focus(); };
+  const abreSacola = () => { tEl.hidden = true; ultimoFoco = document.activeElement; sacEl.hidden = false; document.body.style.overflow = 'hidden'; $('.s-cab .m-x').focus(); };
   const fechaSacola = () => { sacEl.hidden = true; document.body.style.overflow = ''; ultimoFoco && ultimoFoco.focus && ultimoFoco.focus(); };
   $('[data-abre-sacola]').addEventListener('click', abreSacola);
   $$('[data-fecha-s]').forEach(b => b.addEventListener('click', fechaSacola));
@@ -72,7 +73,7 @@
   form.cep.addEventListener('input', () => { let v = form.cep.value.replace(/\D/g, '').slice(0, 8); form.cep.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v; });
 
   /* ---------- toast ---------- */
-  const tEl = $('[data-toast]'); let tT;
+  let tT;
   function toast(txt) {
     tEl.innerHTML = `<span>${txt}</span><button type="button">Ver sacola</button>`; tEl.hidden = false;
     $('button', tEl).onclick = () => { tEl.hidden = true; abreSacola(); };
