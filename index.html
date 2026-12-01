@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyara Joias | Brincos, anéis e colares com zircônia</title>
+<meta name="description" content="Kyara Joias: brincos, anéis, colares e pulseiras com zircônias Cristal e Lilás. Escolha, monte a sua sacola e finalize pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Kyara Joias">
+<meta property="og:description" content="Brincos, anéis, colares e pulseiras com zircônia. Compra finalizada pelo WhatsApp.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/c/solitario.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav" data-nav>
+  <p class="aviso"><span>Finalize pelo WhatsApp</span><span>Pix ou cartão em até 3x</span><span>Envio para todo o Brasil</span></p>
+  <nav class="nav-in" aria-label="Principal">
+    <div class="nav-l">
+      <a href="#loja" data-cat-link="brincos">Brincos</a>
+      <a href="#loja" data-cat-link="aneis">Anéis</a>
+      <a href="#loja" data-cat-link="colares">Colares</a>
+      <a href="#loja" data-cat-link="pulseiras">Pulseiras</a>
+    </div>
+    <a class="marca" href="#inicio" aria-label="Kyara Joias, início"><img src="img/kyara-h-claro.svg" alt="Kyara" width="150" height="23"></a>
+    <div class="nav-r">
+      <a href="#comprar">Como comprar</a>
+      <button class="sacola-b" type="button" data-abre-sacola aria-label="Abrir sacola">Sacola <span data-qtd>0</span></button>
+    </div>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+  </nav>
+  <div class="menu" id="menu" hidden data-menu-p>
+    <a href="#loja" data-cat-link="todas">Todas as joias</a>
+    <a href="#loja" data-cat-link="brincos">Brincos</a>
+    <a href="#loja" data-cat-link="aneis">Anéis</a>
+    <a href="#loja" data-cat-link="colares">Colares</a>
+    <a href="#loja" data-cat-link="pulseiras">Pulseiras</a>
+    <a href="#loja" data-cat-link="porta-joias">Porta-joias</a>
+    <a href="#comprar">Como comprar</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO: bandeja de joalheria 3x3 com as 9 joias em destaque -->
+<section class="hero" id="inicio">
+  <div class="h-grid">
+    <div class="h-tit">
+      <h1><span class="sr">Kyara Joias: </span>Brilho de alta joalheria para todos os dias</h1>
+      <p class="h-sub">Brincos, anéis, colares e pulseiras com zircônias Cristal e Lilás. Escolha aqui e finalize pelo WhatsApp.</p>
+    </div>
+    <div class="bandeja-w">
+      <div class="bandeja" role="listbox" aria-label="Joias em destaque" data-bandeja></div>
+    </div>
+    <div class="h-sel" aria-live="polite">
+      <p class="f-cat" data-f-cat></p>
+      <h2 class="f-nome" data-f-nome></h2>
+      <p class="f-cod" data-f-cod></p>
+      <p class="f-preco"><span data-f-preco></span><small data-f-parc></small></p>
+      <div class="h-ctas">
+        <button class="btn btn-claro" type="button" data-f-add>Adicionar à sacola</button>
+        <button class="btn btn-linha" type="button" data-f-ver>Ver detalhes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="selos" aria-label="Por que comprar na Kyara">
+  <div><b>Atendimento no WhatsApp</b><span>Pedido conferido peça por peça</span></div>
+  <div><b>Pix ou cartão</b><span>Em até 3x sem juros</span></div>
+  <div><b>Envio para todo o Brasil</b><span>Frete combinado na finalização</span></div>
+  <div><b>Pronta para presente</b><span>Embalagem Kyara em toda peça</span></div>
+</section>
+
+<section class="cats" aria-label="Comprar por categoria" data-cat-tiles></section>
+
+<section class="sec loja" id="loja">
+  <div class="cab rev">
+    <h2>Todas as joias</h2>
+    <p class="lead">Cada peça com o código do catálogo. Escolha o tamanho, adicione à sacola e envie o pedido pronto pelo WhatsApp.</p>
+  </div>
+  <div class="barra rev">
+    <div class="filtros" role="tablist" aria-label="Categoria" data-cats></div>
+    <label class="ord"><span>Ordenar</span><select data-ord><option value="dest">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
+  </div>
+  <div class="vitrine" data-vitrine></div>
+  <p class="demo">Prévia com fotos ilustrativas. Nomes e códigos do catálogo Kyara; preços de demonstração.</p>
+</section>
+
+<section class="sec conjunto" aria-labelledby="cj-t">
+  <div class="cj-grid">
+    <figure class="cj-foto rev"><img src="img/ed-orelha.webp" alt="Brinco de zircônia com gancho e colar de ponto de luz em uso" width="1000" height="1250"></figure>
+    <div class="cj-txt rev">
+      <h2 id="cj-t">O conjunto que combina sozinho</h2>
+      <p class="lead">Colar veneziana com pingente redondo e o brinco redondo do mesmo desenho, os dois cravejados de micro zircônias.</p>
+      <div class="cj-pecas">
+        <button type="button" class="cj-p" data-abre="colar-veneziana"><span class="moldura"><img src="img/p/colar-veneziana-m.webp" alt="" width="520" height="650"></span><b>Colar veneziana</b><small data-preco-de="colar-veneziana"></small></button>
+        <button type="button" class="cj-p" data-abre="brinco-redondo"><span class="moldura"><img src="img/p/brinco-redondo-m.webp" alt="" width="520" height="650"></span><b>Brinco redondo</b><small data-preco-de="brinco-redondo"></small></button>
+      </div>
+      <button class="btn btn-claro" type="button" data-add-conjunto>Levar o conjunto</button>
+    </div>
+    <figure class="cj-foto cj-foto-2 rev"><img src="img/ed-mao.webp" alt="Anel solitário, anel aparador e pulseira de losangos em uso" width="1000" height="1250"></figure>
+  </div>
+</section>
+
+<section class="sec comprar" id="comprar">
+  <div class="cab rev"><h2>Como comprar</h2></div>
+  <ol class="passos rev">
+    <li><h3>Monte a sacola</h3><p>Escolha as joias e o tamanho de cada uma.</p></li>
+    <li><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto, com código, tamanho e total.</p></li>
+    <li><h3>Pague e receba</h3><p>Pix ou cartão em até 3x, com envio ou retirada.</p></li>
+  </ol>
+</section>
+
+<section class="sec duvidas" id="duvidas">
+  <div class="cab rev"><h2>Dúvidas</h2></div>
+  <div class="faq rev">
+    <details><summary>Como finalizo a compra?</summary><p>Monte a sua sacola e toque em "Finalizar pelo WhatsApp". O pedido chega pronto para a Kyara, que confirma estoque, frete e pagamento com você.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p>Pix ou cartão de crédito em até 3x sem juros.</p></details>
+    <details><summary>Vocês enviam para a minha cidade?</summary><p>Sim, para todo o Brasil. O frete é calculado com o seu CEP na conversa do WhatsApp.</p></details>
+    <details><summary>O anel serve no meu dedo?</summary><p>O solitário e o de dois círculos são reguláveis. O aparador Virgínia é numeração 16. Na dúvida, pergunte antes de fechar o pedido.</p></details>
+    <details><summary>Como cuido das minhas joias?</summary><p>Evite perfume, cremes, piscina e mar com a joia. Guarde separada, de preferência no porta-joias, e limpe com flanela macia.</p></details>
+    <details><summary>Posso dar de presente?</summary><p>Pode. Toda peça vai na embalagem Kyara. Avise no pedido e a gente prepara para presente.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="rod">
+  <img src="img/kyara-v-claro.svg" alt="Kyara Joias" width="150" height="88">
+  <nav aria-label="Rodapé"><a href="#loja" data-cat-link="todas">Loja</a><a href="#comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="marca.html">Identidade visual</a></nav>
+  <p class="cred">Site por <a href="https://lrgz.com.br">L R G Z</a></p>
+</footer>
+
+<!-- MODAL DA JOIA -->
+<div class="modal" hidden data-modal role="dialog" aria-modal="true" aria-labelledby="m-nome">
+  <div class="m-fundo" data-fecha></div>
+  <div class="m-caixa">
+    <button class="m-x" type="button" data-fecha aria-label="Fechar">Fechar</button>
+    <figure class="moldura m-foto"><img data-m-img alt="" width="1000" height="1250"></figure>
+    <div class="m-info">
+      <p class="f-cat" data-m-cat></p>
+      <h2 id="m-nome" data-m-nome></h2>
+      <p class="f-cod" data-m-cod></p>
+      <p class="m-desc" data-m-desc></p>
+      <p class="f-preco"><span data-m-preco></span><small data-m-parc></small></p>
+      <div class="m-var" data-m-var role="radiogroup" aria-label="Tamanho"></div>
+      <div class="m-qtd"><span>Quantidade</span><div class="qtd"><button type="button" data-m-menos aria-label="Menos">−</button><output data-m-q>1</output><button type="button" data-m-mais aria-label="Mais">+</button></div></div>
+      <div class="m-ctas">
+        <button class="btn btn-claro" type="button" data-m-add>Adicionar à sacola</button>
+        <button class="btn btn-linha" type="button" data-m-ja>Comprar agora pelo WhatsApp</button>
+      </div>
+      <p class="m-par" hidden data-m-par></p>
+    </div>
+  </div>
+</div>
+
+<!-- SACOLA + CHECKOUT WHATSAPP -->
+<aside class="sacola" hidden data-sacola aria-label="Sacola">
+  <div class="s-fundo" data-fecha-s></div>
+  <div class="s-caixa">
+    <div class="s-cab"><h2>Sacola</h2><button type="button" class="m-x" data-fecha-s>Fechar</button></div>
+    <div class="s-itens" data-s-itens></div>
+    <p class="s-vazia" data-s-vazia>A sua sacola está vazia. <button type="button" data-fecha-s data-cat-link="todas">Ver as joias</button></p>
+    <form class="s-form" data-s-form novalidate>
+      <p class="s-total"><span>Subtotal</span><b data-s-total>R$ 0</b></p>
+      <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required><em class="erro" hidden>Escreva o seu nome.</em></label>
+      <fieldset class="chips"><legend>Entrega</legend>
+        <label><input type="radio" name="entrega" value="Envio pelos Correios" checked><span>Envio</span></label>
+        <label><input type="radio" name="entrega" value="Retirada combinada"><span>Retirar</span></label>
+      </fieldset>
+      <label class="campo" data-cep><span>CEP para o frete</span><input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></label>
+      <fieldset class="chips"><legend>Pagamento</legend>
+        <label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label>
+        <label><input type="radio" name="pag" value="Cartão (até 3x)"><span>Cartão até 3x</span></label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" name="presente"><span>É para presente</span></label>
+      <button class="btn btn-claro btn-wa" type="submit">Finalizar pelo WhatsApp</button>
+      <p class="s-nota">Você confere tudo com a Kyara antes de pagar.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" hidden data-toast role="status"></div>
+
+<script src="js/loja.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
