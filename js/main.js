@@ -190,3 +190,11 @@
   }
   vitrine(); desenhaSacola(); observa();
 })();
+
+/* logo do menu só aparece quando a assinatura do hero já saiu da tela (não repete) */
+(() => {
+  const nav = document.querySelector('[data-nav]'), hl = document.querySelector('.h-logo');
+  if (!nav || !hl) return;
+  if (!('IntersectionObserver' in window)) return nav.classList.add('com-marca');
+  new IntersectionObserver(([e]) => nav.classList.toggle('com-marca', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-70px 0px 0px 0px' }).observe(hl);
+})();
