@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:bal
 .nav-r{justify-content:flex-end;align-items:center}
 .nav-l a,.nav-r a{color:var(--tx2);transition:color .3s var(--ease)}
 .nav-l a:hover,.nav-r a:hover{color:var(--tx)}
-.marca img{width:150px;height:auto}
+.marca img{width:170px;height:auto}
 .sacola-b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linha2);padding:9px 14px;transition:border-color .3s var(--ease)}
 .sacola-b:hover{border-color:var(--tx)}
 .sacola-b span{display:inline-block;min-width:20px;margin-left:6px;padding:1px 5px;background:var(--tx);color:var(--bg);font-weight:600;text-align:center}
@@ -55,7 +55,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:bal
 /* HERO bandeja */
 .hero{padding:clamp(40px,6vw,80px) var(--g) clamp(48px,6vw,90px)}
 .h-grid{max-width:var(--w);margin:auto;display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;gap:clamp(28px,4vw,64px);align-items:center}
-.h-tit h1{font-size:clamp(34px,3.6vw,54px)}
+.h-logo{width:min(300px,100%);margin-bottom:clamp(26px,3vw,40px)}
+.h-tit h1{font-size:clamp(24px,2.1vw,32px)}
 .h-sub{margin-top:18px;color:var(--tx2);max-width:34ch}
 .bandeja-w{padding:var(--pp);border:1px solid var(--linha2);background:var(--bg2)}
 .bandeja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#050505;border:1px solid var(--linha)}
@@ -227,7 +228,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:bal
 /* RESPONSIVO */
 @media (max-width:1100px){
   .h-grid{grid-template-columns:1fr 1fr;grid-template-areas:"t t" "b s"}
-  .h-tit{grid-area:t;text-align:center}.h-sub{margin-inline:auto}
+  .h-tit{grid-area:t;text-align:center}.h-sub{margin-inline:auto}.h-logo{margin-inline:auto;width:min(240px,62vw)}
   .bandeja-w{grid-area:b}.h-sel{grid-area:s}
   .vitrine{grid-template-columns:repeat(3,1fr)}
   .cj-grid{grid-template-columns:1fr 1fr}.cj-txt{grid-column:1/-1;order:-1}
@@ -284,3 +285,4 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 /* botão alinhado na base do card mesmo com tamanhos */
 .card-p{margin-bottom:12px}.card-v{margin:-4px 0 12px}.card .btn{margin-top:auto}
 @media (max-width:760px){.card .dk{display:none}}
+@media (max-width:760px){.h-logo{width:min(180px,48vw);margin-bottom:22px}}

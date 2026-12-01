@@ -1,6 +1,6 @@
 /* Catálogo Kyara (códigos e nomes reais do catálogo dela; fotos ilustrativas; PREÇOS ILUSTRATIVOS, CONFIRMAR). */
 window.KYARA = {
-  whats: '', // CONFIRMAR: número com DDI, só dígitos (ex.: 5511999999999). Vazio = abre o WhatsApp para escolher o contato.
+  whats: '5544988591115', // CONFIRMAR: número com DDI, só dígitos (ex.: 5511999999999). Vazio = abre o WhatsApp para escolher o contato.
   cats: [
     { id: 'brincos', nome: 'Brincos', capa: 'ponto-luz' },
     { id: 'aneis', nome: 'Anéis', capa: 'solitario' },
