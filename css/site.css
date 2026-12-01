@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:bal
 .nav-r{justify-content:flex-end;align-items:center}
 .nav-l a,.nav-r a{color:var(--tx2);transition:color .3s var(--ease)}
 .nav-l a:hover,.nav-r a:hover{color:var(--tx)}
-.marca img{width:170px;height:auto}
+.marca img{width:auto;height:50px}
 .sacola-b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linha2);padding:9px 14px;transition:border-color .3s var(--ease)}
 .sacola-b:hover{border-color:var(--tx)}
 .sacola-b span{display:inline-block;min-width:20px;margin-left:6px;padding:1px 5px;background:var(--tx);color:var(--bg);font-weight:600;text-align:center}
@@ -237,7 +237,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:bal
   .nav-l,.nav-r a{display:none}
   .nav-in{grid-template-columns:auto 1fr auto;gap:14px}
   .nav-menu{display:block;order:-1}
-  .marca{justify-self:center}.marca img{width:124px}
+  .marca{justify-self:center}.marca img{width:auto;height:42px}
   .nav-r{order:2}
   .aviso{gap:18px;font-size:10px;letter-spacing:.14em}.aviso span:nth-child(3){display:none}
   .selos{grid-template-columns:1fr 1fr}
