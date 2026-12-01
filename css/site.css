@@ -296,3 +296,5 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 body::after{opacity:.045}
 @media (max-width:900px){body::after{opacity:.04}}
 .toast{width:max-content}.toast span{flex:1;min-width:0}
+/* celular: o hero já abre com a logo completa, então o K sai do menu */
+@media (max-width:900px){.nav .marca{display:none}.nav-in{grid-template-columns:auto 1fr}.nav-r{justify-self:end}}
