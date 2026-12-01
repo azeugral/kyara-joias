@@ -150,7 +150,7 @@
         <div class="card-i"><h3 data-ver>${p.nome}</h3><p class="f-cod">${v.cod || '&nbsp;'}</p>
           <div class="card-p"><b>${brl(v.p)}</b><small>${parc(v.p)}</small></div>
           ${p.v.length > 1 ? `<div class="card-v" role="radiogroup" aria-label="Tamanho">${p.v.map((x, i) => `<button type="button" role="radio" aria-checked="${i === vi}" data-vi="${i}">${x.n}</button>`).join('')}</div>` : ''}
-          <button type="button" class="btn btn-linha" data-add>Adicionar<span class="dk"> à sacola</span></button></div></article>`;
+          <button type="button" class="btn btn-linha" data-add>Adicionar<span class="dk">&nbsp;à sacola</span></button></div></article>`;
     }).join('');
     observa();
   }
