@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="css/site.css">
 <style>
 .mk{max-width:1200px;margin:auto;padding:0 var(--g)}
-.mk-topo{display:flex;justify-content:space-between;align-items:center;padding:20px var(--g);border-bottom:1px solid var(--linha);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
-.mk-topo img{width:110px}
-.mk-capa{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px var(--g)}
+.mk-topo{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px var(--g);border-bottom:1px solid var(--linha);background:rgba(236,230,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2);white-space:nowrap}
+.mk-topo>a:first-child{justify-self:start}.mk-topo>a:last-child{justify-self:end}
+.mk-topo a{transition:color .3s var(--ease)}.mk-topo a:hover{color:var(--tx)}
+.mk-meio{color:var(--tx)}
+.mk-capa{min-height:62vh;display:grid;place-items:center;text-align:center;padding:80px var(--g)}
 .mk-capa img{width:min(720px,88vw);margin:auto}
 .mk-capa p{margin-top:34px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tx2)}
 .mk-sec{padding:clamp(56px,7vw,100px) 0;border-top:1px solid var(--linha)}
@@ -30,10 +32,10 @@
 .cons li b{font:400 20px/1.2 var(--serif);display:block}
 .cons li span{color:var(--tx2)}
 .cores{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.cor{border:1px solid var(--linha)}
+.cor{border:1px solid var(--linha);text-align:left;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;transition:border-color .3s var(--ease)}.cor:hover{border-color:var(--tx)}
 .cor i{display:block;aspect-ratio:1}
 .cor p{padding:12px;font-size:13px;color:var(--tx2)}
-.cor p b{display:block;font:400 17px/1.2 var(--serif);color:var(--tx)}
+.cor p b{display:block;font:400 17px/1.2 var(--serif);color:var(--tx)}.cor p span{display:block}.cor p small{display:block;margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--nevoa)}.cor.ok p small{color:var(--tx)}
 .tipo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tipo div{border:1px solid var(--linha);padding:clamp(20px,3vw,36px)}
 .tipo .a{font:400 clamp(40px,5vw,72px)/1 var(--serif)}
@@ -49,14 +51,32 @@
 .tag .t img{width:84%;margin-top:22%}.tag .t small{font-size:10px;letter-spacing:.22em;color:#c9b8d6}
 .cx{background:#3a2741}.cx .c{width:68%;aspect-ratio:1;background:#ece6f0;display:grid;place-items:center;box-shadow:0 20px 40px rgba(20,10,25,.5);position:relative}
 .cx .c::after{content:"";position:absolute;inset:7%;border:1px solid rgba(58,39,65,.2)}.cx .c img{width:80%}
-@media (max-width:760px){.duas,.cons,.tipo{grid-template-columns:minmax(0,1fr)}.cores{grid-template-columns:repeat(2,1fr)}.cores .cor:last-child{grid-column:1/-1}.apl{grid-template-columns:1fr}.apl figure{max-width:420px;margin:auto;width:100%}}
+@media (max-width:760px){.cons ol,.tipo div{text-align:center}.duas,.cons,.tipo{grid-template-columns:minmax(0,1fr)}.cores{grid-template-columns:repeat(2,1fr)}.cores .cor:last-child{grid-column:1/-1}.apl{grid-template-columns:1fr}.apl figure{max-width:420px;margin:auto;width:100%}}
+.mk-tudo{margin-top:30px}
+#arquivos{scroll-margin-top:64px}
+.arq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.aq{border:1px solid var(--linha);background:var(--bg2);display:flex;flex-direction:column}
+.aq-v{position:relative;aspect-ratio:4/3;margin:var(--pp);margin-bottom:0;border:1px solid var(--linha)}
+.aq-v img{position:absolute;inset:16% 12%;width:76%;height:68%;object-fit:contain}
+.aq-v.claro{background:var(--perola)}.aq-v.esc{background:#3a2741}
+.aq-v.foto{background:#3a2741}.aq-v.foto img{inset:0;width:100%;height:100%;object-fit:cover}
+.aq figcaption{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1;text-align:center}
+.aq figcaption b{font:400 19px/1.25 var(--serif)}
+.aq figcaption span{font-size:14px;color:var(--tx2);flex:1}
+.aq-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.aq-b .btn{min-height:42px;padding:0 10px;font-size:12px}
+.aq-b .btn:only-child{grid-column:1/-1}
+.arq-tudo{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+@media (max-width:1000px){.arq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mk-topo{font-size:11px;letter-spacing:.14em;padding:18px var(--g)}.mk-topo .dk{display:none}.mk-capa{min-height:0;padding:64px var(--g) 56px}}
+@media (max-width:600px){.arq{grid-template-columns:minmax(0,1fr)}.aq{max-width:420px;width:100%;margin:auto}.arq-tudo .btn{width:100%;max-width:420px}}
 </style>
 </head>
 <body>
-<div class="mk-topo"><a href="index.html">Voltar à loja</a><img src="img/kyara-h-escuro.svg" alt="Kyara" width="120" height="47"><span>Identidade visual</span></div>
+<header class="mk-topo"><a href="index.html">Voltar<span class="dk"> à loja</span></a><span class="mk-meio">Identidade visual</span><a href="#arquivos">Baixar<span class="dk"> arquivos</span></a></header>
 
 <section class="mk-capa">
-  <div><img src="img/kyara-v-escuro.svg" alt="Kyara pratas 925" width="6217" height="2411"><p>Manual de marca · prévia</p></div>
+  <div><img src="img/kyara-v-escuro.svg" alt="Kyara pratas 925" width="6217" height="2411"><p>Manual de marca</p><a class="btn btn-claro mk-tudo" href="kit/kyara-identidade-visual.zip" download>Baixar tudo (.zip)</a></div>
 </section>
 
 <div class="mk">
@@ -86,13 +106,13 @@
 
 <section class="mk-sec">
   <h2>Cores</h2>
-  <p class="lead">Lilás e ameixa: tons frios que conversam com o brilho da prata 925 e com as zircônias Lilás da coleção.</p>
+  <p class="lead">Lilás e ameixa: tons frios que conversam com o brilho da prata 925 e com as zircônias Lilás da coleção. Toque numa cor para copiar o código.</p>
   <div class="cores">
-    <div class="cor"><i style="background:#3a2741"></i><p><b>Ameixa</b>#3A2741</p></div>
-    <div class="cor"><i style="background:#6b5a74"></i><p><b>Ameixa clara</b>#6B5A74</p></div>
-    <div class="cor"><i style="background:#b9a2cc"></i><p><b>Lilás</b>#B9A2CC</p></div>
-    <div class="cor"><i style="background:#ece6f0"></i><p><b>Lavanda</b>#ECE6F0</p></div>
-    <div class="cor"><i style="background:#f6f2f8"></i><p><b>Névoa</b>#F6F2F8</p></div>
+    <button class="cor" type="button" data-hex="#3A2741"><i style="background:#3a2741"></i><p><b>Ameixa</b><span>#3A2741</span><small>Copiar</small></p></button>
+    <button class="cor" type="button" data-hex="#6B5A74"><i style="background:#6b5a74"></i><p><b>Ameixa clara</b><span>#6B5A74</span><small>Copiar</small></p></button>
+    <button class="cor" type="button" data-hex="#B9A2CC"><i style="background:#b9a2cc"></i><p><b>Lilás</b><span>#B9A2CC</span><small>Copiar</small></p></button>
+    <button class="cor" type="button" data-hex="#ECE6F0"><i style="background:#ece6f0"></i><p><b>Lavanda</b><span>#ECE6F0</span><small>Copiar</small></p></button>
+    <button class="cor" type="button" data-hex="#F6F2F8"><i style="background:#f6f2f8"></i><p><b>Névoa</b><span>#F6F2F8</span><small>Copiar</small></p></button>
   </div>
 </section>
 
@@ -113,8 +133,32 @@
     <figure><div class="mock cx"><div class="c"><img src="img/kyara-v-escuro.svg" alt="" width="200" height="78"></div></div><figcaption>Caixa de presente</figcaption></figure>
   </div>
 </section>
+
+<section class="mk-sec" id="arquivos">
+  <h2>Arquivos para usar</h2>
+  <p class="lead">Tudo pronto para baixar. PNG é a imagem com fundo transparente, para o dia a dia. SVG é o arquivo em vetor, que a gráfica pede para imprimir em qualquer tamanho.</p>
+  <div class="arq">
+    <figure class="aq"><div class="aq-v claro"><img src="kit/kyara-logo-completa-ameixa.svg" alt="Logo completa ameixa"></div><figcaption><b>Logo completa ameixa</b><span>Site, etiqueta, embalagem e tudo que tiver fundo claro.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-logo-completa-ameixa.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-logo-completa-ameixa.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v esc"><img src="kit/kyara-logo-completa-branca.svg" alt="Logo completa branca"></div><figcaption><b>Logo completa branca</b><span>Sobre fundo ameixa, fotos escuras e a caixa de presente.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-logo-completa-branca.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-logo-completa-branca.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v claro"><img src="kit/kyara-assinatura-ameixa.svg" alt="Assinatura ameixa"></div><figcaption><b>Assinatura ameixa</b><span>Sem o "pratas 925", para espaços pequenos e marca d’água.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-assinatura-ameixa.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-assinatura-ameixa.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v esc"><img src="kit/kyara-assinatura-branca.svg" alt="Assinatura branca"></div><figcaption><b>Assinatura branca</b><span>A mesma, em branco, para fotos e fundos escuros.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-assinatura-branca.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-assinatura-branca.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v claro"><img src="kit/kyara-monograma-k-ameixa.svg" alt="Monograma K ameixa"></div><figcaption><b>Monograma K ameixa</b><span>Selo, carimbo, adesivo de lacre e detalhe de embalagem.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-monograma-k-ameixa.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-monograma-k-ameixa.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v esc"><img src="kit/kyara-monograma-k-branca.svg" alt="Monograma K branca"></div><figcaption><b>Monograma K branca</b><span>O K em branco, para fundos escuros.</span><div class="aq-b"><a class="btn btn-linha" href="kit/kyara-monograma-k-branca.png" download>PNG</a><a class="btn btn-linha" href="kit/kyara-monograma-k-branca.svg" download>SVG</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v foto"><img src="kit/perfil-ameixa.png" alt="Foto de perfil ameixa"></div><figcaption><b>Foto de perfil ameixa</b><span>Instagram, WhatsApp e Google. Já no quadrado de 1080 px.</span><div class="aq-b"><a class="btn btn-linha" href="kit/perfil-ameixa.png" download>Baixar</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v foto"><img src="kit/perfil-lavanda.png" alt="Foto de perfil lavanda"></div><figcaption><b>Foto de perfil lavanda</b><span>A versão clara do perfil, se preferir fundo suave.</span><div class="aq-b"><a class="btn btn-linha" href="kit/perfil-lavanda.png" download>Baixar</a></div></figcaption></figure>
+    <figure class="aq"><div class="aq-v foto"><img src="kit/post-logo-ameixa.png" alt="Post e story de abertura"></div><figcaption><b>Post e story de abertura</b><span>Para o primeiro post e o primeiro story do perfil.</span><div class="aq-b"><a class="btn btn-linha" href="kit/post-logo-ameixa.png" download>Post</a><a class="btn btn-linha" href="kit/story-logo-ameixa.png" download>Story</a></div></figcaption></figure>
+  </div>
+  <div class="arq-tudo"><a class="btn btn-claro" href="kit/kyara-identidade-visual.zip" download>Baixar tudo (.zip)</a><a class="btn btn-linha" href="kit/cores.txt" download>Cores e fontes (.txt)</a></div>
+</section>
 </div>
 
 <footer class="rod"><p class="cred">Site por <a href="https://lrgz.com.br">L R G Z</a></p></footer>
+<script>
+document.querySelectorAll('[data-hex]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.hex); } catch (e) { const t = document.createElement('textarea'); t.value = b.dataset.hex; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const m = b.querySelector('small'); b.classList.add('ok'); m.textContent = 'Copiado';
+  setTimeout(() => { b.classList.remove('ok'); m.textContent = 'Copiar'; }, 1600);
+}));
+</script>
 </body>
 </html>
