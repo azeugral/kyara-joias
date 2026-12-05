@@ -1,9 +1,9 @@
 KYARA pratas 925 - cores
 
-Ameixa        #3A2741  (textos, botões, fundo escuro)
-Ameixa clara  #6B5A74  (textos de apoio)
-Lilás         #B9A2CC  (detalhes)
-Lavanda       #ECE6F0  (fundo claro)
-Névoa         #F6F2F8  (logo branca, painéis)
+Pink           #C92A6B  (logo, botões, faixas)
+Pink profundo  #4A1230  (textos)
+Rosa           #F29BBF  (detalhes)
+Blush          #F9E4EC  (fundo claro)
+Pétala         #FDF2F6  (logo branca, painéis)
 
-Fontes: Marcellus (títulos) e Hanken Grotesk (textos), ambas gratuitas no Google Fonts.
+Fontes: Bodoni Moda (títulos) e Hanken Grotesk (textos), ambas gratuitas no Google Fonts.
