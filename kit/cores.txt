@@ -1,4 +1,4 @@
-KYARA pratas 925 - cores
+KYARA pratas 925 - cores e fontes
 
 Pink           #C92A6B  (logo, botões, faixas)
 Pink profundo  #4A1230  (textos)
@@ -6,4 +6,9 @@ Rosa           #F29BBF  (detalhes)
 Blush          #F9E4EC  (fundo claro)
 Pétala         #FDF2F6  (logo branca, painéis)
 
-Fontes: Bodoni Moda (títulos) e Hanken Grotesk (textos), ambas gratuitas no Google Fonts.
+Fontes (todas gratuitas no Google Fonts):
+Logo           lettering da KYARA
+Títulos        Bodoni Moda
+Subtítulos     Cormorant Garamond
+Textos         DM Sans
+Botões/menus   DM Sans Medium

@@ -1,14 +1,15 @@
 @font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
   --bg:#f9e4ec; --bg2:rgba(255,255,255,.35); --painel:#fdf2f6;
   --tx:#4a1230; --tx2:#8a3c60; --nevoa:#a8758d; --linha:rgba(74,18,48,.16); --linha2:rgba(74,18,48,.32);
   --perola:#fdf2f6; --foto:#f3dde6; --rosa:#f29bbf; --ac:#c92a6b; --ac-tx:#fff7fa; --faixa:#c92a6b; --faixa-tx:#fff7fa; --faixa-tx2:#fbd3e3;
-  --serif:"Bodoni Moda","Didot",Georgia,serif; --sans:"Hanken",system-ui,sans-serif;
+  --serif:"Bodoni Moda","Didot",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif; --sub:"Cormorant Garamond",Georgia,serif;
   --ease:cubic-bezier(.16,.84,.32,1);
   --pp:clamp(6px,.75vw,10px);
   --fv-a:242,155,191; --fv-b:201,42,107;
@@ -328,3 +329,7 @@ body::after{opacity:.045}
 @media (min-width:901px){.cats{grid-template-columns:repeat(var(--n,5),1fr)}}
 @media (max-width:900px){.nav-r a.sacola-b{display:inline-block}}
 @media (max-width:760px){.h-sel .f-est{justify-content:center}}
+
+/* combinação de fontes da cliente (05/12): títulos Bodoni Moda, subtítulos Cormorant Garamond, textos DM Sans, botões e menus DM Sans Medium */
+.h-sub,.lead{font-family:var(--sub);font-weight:500;font-size:1.2em;line-height:1.42}
+.nav-l,.nav-r,.menu a,.f-est,.btn{font-weight:500}
