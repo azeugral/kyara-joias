@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/loja.css">
 </head>
 <body class="ped">
-<header class="ped-top"><a href="loja.html" aria-label="Voltar para a loja"><img src="img/kyara-h-escuro.svg" alt="Kyara" width="108" height="40"></a></header>
+<header class="ped-top"><a href="./" aria-label="Voltar para a loja"><img src="img/kyara-h-escuro.svg" alt="Kyara" width="108" height="40"></a></header>
 <main class="ped-main" data-ped aria-live="polite">
   <p class="ped-sub">Carregando o seu pedido…</p>
 </main>
@@ -48,7 +48,7 @@
       h = '<h1>Pagamento confirmado</h1><p class="ped-sub">Obrigada, ' + esc(p.nome) + '! A Kyara já recebeu o seu pedido.</p><p class="ped-cod">Pedido ' + esc(p.codigo) + '</p>'
         + '<div class="ped-caixa"><p class="ped-status ok">' + (p.etapa === 'entregue' ? 'Entregue' : p.etapa === 'retirado' ? 'Retirado' : p.etapa === 'saiu' ? 'Saiu para entrega' : p.etapa === 'separando' ? 'Separando as joias' : 'Pedido recebido') + '</p>' + itensHtml(p) + '</div>'
         + '<ol class="ped-passos"><li>A Kyara separa e embala as suas joias.</li><li>Ela chama você no WhatsApp para combinar ' + (p.entrega.tipo === 'retirada' ? 'a retirada.' : 'o dia e o horário da entrega.') + '</li><li>O comprovante do pagamento foi para o seu e-mail.</li></ol>'
-        + '<div class="ped-acoes"><a class="btn btn-claro" target="_blank" rel="noopener" href="' + esc(wa(resumoWa + ' Pagamento confirmado.')) + '">Falar com a Kyara no WhatsApp</a><a class="btn btn-linha" href="loja.html">Voltar para a loja</a></div>';
+        + '<div class="ped-acoes"><a class="btn btn-claro" target="_blank" rel="noopener" href="' + esc(wa(resumoWa + ' Pagamento confirmado.')) + '">Falar com a Kyara no WhatsApp</a><a class="btn btn-linha" href="./">Voltar para a loja</a></div>';
     } else if (p.status === 'pendente' && p.forma === 'pix' && p.pix) {
       h = '<h1>Pague com Pix</h1><p class="ped-sub">Abra o app do seu banco, escolha Pix e leia o QR Code ou cole o código.</p><p class="ped-cod">Pedido ' + esc(p.codigo) + '</p>'
         + '<div class="ped-caixa"><div class="ped-qr" data-qr></div><p class="ped-total"><span>Valor</span><b>' + brl(p.total) + '</b></p>'
@@ -63,7 +63,7 @@
     } else {
       var t = { expirado: 'O prazo para pagar acabou', cancelado: 'Pedido cancelado', estornado: 'Pagamento devolvido' }[p.status] || 'Pedido encerrado';
       h = '<h1>' + t + '</h1><p class="ped-sub">' + (p.status === 'estornado' ? 'O valor foi devolvido pelo Mercado Pago.' : 'As joias voltaram para a loja. Se ainda quiser, é só montar a sacola de novo.') + '</p><p class="ped-cod">Pedido ' + esc(p.codigo) + '</p>'
-        + '<div class="ped-caixa">' + itensHtml(p) + '</div><div class="ped-acoes"><a class="btn btn-claro" href="loja.html#loja">Voltar para a loja</a><a class="btn btn-linha" target="_blank" rel="noopener" href="' + esc(wa(resumoWa + ' Preciso de ajuda.')) + '">Falar com a Kyara</a></div>';
+        + '<div class="ped-caixa">' + itensHtml(p) + '</div><div class="ped-acoes"><a class="btn btn-claro" href="./#loja">Voltar para a loja</a><a class="btn btn-linha" target="_blank" rel="noopener" href="' + esc(wa(resumoWa + ' Preciso de ajuda.')) + '">Falar com a Kyara</a></div>';
     }
     el.innerHTML = h;
     var qr = el.querySelector('[data-qr]');
@@ -89,14 +89,15 @@
     if (!P || P.status !== 'pendente') return;
     timer = setTimeout(function () { (document.hidden ? Promise.resolve() : consulta(true)).catch(function () {}).then(radar); }, 3000);
   }
-  if (!codigo) { el.innerHTML = '<h1>Pedido não encontrado</h1><div class="ped-acoes"><a class="btn btn-claro" href="loja.html">Ir para a loja</a></div>'; return; }
+  if (!codigo) { el.innerHTML = '<h1>Pedido não encontrado</h1><div class="ped-acoes"><a class="btn btn-claro" href="./">Ir para a loja</a></div>'; return; }
   try { var salvo = JSON.parse(localStorage.getItem('kyara-pedido-' + codigo) || 'null'); if (salvo && salvo.codigo === codigo) { simulado = !!salvo.simulado; desenha(salvo); } } catch (e) {}
   fetch(API + '/api/loja/' + LOJA + '/catalogo').then(function (r) { return r.json(); }).then(function (d) { var s = !!(d.checkout && d.checkout.simulado); if (s !== simulado) { simulado = s; if (P) desenha(P); } }).catch(function () {});
   consulta(true).then(radar).catch(function (e) {
-    if (!P) el.innerHTML = '<h1>Pedido não encontrado</h1><p class="ped-sub">Confira o link ou fale com a Kyara.</p><div class="ped-acoes"><a class="btn btn-claro" href="loja.html">Ir para a loja</a><a class="btn btn-linha" href="' + esc(wa('Oi, Kyara! Não estou achando o meu pedido ' + codigo + '.')) + '">Falar com a Kyara</a></div>';
+    if (!P) el.innerHTML = '<h1>Pedido não encontrado</h1><p class="ped-sub">Confira o link ou fale com a Kyara.</p><div class="ped-acoes"><a class="btn btn-claro" href="./">Ir para a loja</a><a class="btn btn-linha" href="' + esc(wa('Oi, Kyara! Não estou achando o meu pedido ' + codigo + '.')) + '">Falar com a Kyara</a></div>';
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && P && P.status === 'pendente') consulta(true).catch(function () {}); });
 })();
 </script>
+<!--/email_off-->
 </body>
 </html>

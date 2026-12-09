@@ -142,7 +142,7 @@
       if (!r.ok) throw new Error(j.erro || 'Não deu para gerar o pagamento. Tente de novo em instantes.');
       try { localStorage.setItem('kyara-ultimo-pedido', j.codigo); localStorage.setItem('kyara-pedido-' + j.codigo, JSON.stringify(j)); } catch (err) {}
       sac = []; salva(); desenhaSacola();
-      location.href = j.forma === 'cartao' && j.link ? j.link : 'pedido.html?pedido=' + encodeURIComponent(j.codigo) + EXTRA;
+      location.href = j.forma === 'cartao' && j.link ? j.link : 'pedido?pedido=' + encodeURIComponent(j.codigo) + EXTRA;
     } catch (err) {
       btn.disabled = false; btn.textContent = 'Ir para o pagamento';
       toast(err.message);
@@ -271,7 +271,7 @@
   $$('[data-abre]').forEach(b => b.addEventListener('click', () => abre(b.dataset.abre)));
 
   /* último pedido deste navegador */
-  try { const u = localStorage.getItem('kyara-ultimo-pedido'); if (u) $$('[data-ultimo]').forEach(l => { l.href = 'pedido.html?pedido=' + encodeURIComponent(u) + EXTRA; l.hidden = false; }); } catch (e) {}
+  try { const u = localStorage.getItem('kyara-ultimo-pedido'); if (u) $$('[data-ultimo]').forEach(l => { l.href = 'pedido?pedido=' + encodeURIComponent(u) + EXTRA; l.hidden = false; }); } catch (e) {}
 
   /* menu celular */
   $('[data-menu]').addEventListener('click', e => { const mp = $('[data-menu-p]'); mp.hidden = !mp.hidden; e.currentTarget.setAttribute('aria-expanded', !mp.hidden); });
