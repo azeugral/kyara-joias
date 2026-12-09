@@ -26,6 +26,8 @@
   const catNome = p => CAT[p.categories.find(c => CAT[c])] || '';
   const cods = p => p.variants.map(v => v.sku).filter(Boolean).join(' · ');
   const src = p => p.images[0].src;
+  // miniatura (600 px) na vitrine; a foto cheia só abre no detalhe da peça
+  const mini = p => { const u = src(p); return /^img\/loja\/kyara-\d+\.webp$/.test(u) ? u.replace('img/loja/', 'img/loja/t/') : u; };
   const situacao = v => !(+v.stock) ? 'Esgotada no momento.' : +v.stock === 1 ? 'Última unidade em estoque.' : +v.stock <= 2 ? 'Últimas ' + v.stock + ' unidades.' : 'Pronta entrega.';
   const wa = t => 'https://wa.me/' + (NS.whats || '') + '?text=' + encodeURIComponent(t);
   const tEl = $('[data-toast]');
@@ -55,7 +57,7 @@
     $('[data-s-vazia]').hidden = !!sac.length; $('[data-s-passo1]').hidden = !sac.length;
     sItens.innerHTML = sac.map(i => {
       const { p, v } = V[i.v], acabou = i.q > (+v.stock || 0);
-      return `<div class="s-item" data-v="${v.id}"><span class="moldura"><img src="${esc(src(p))}" alt="" width="120" height="120"></span>
+      return `<div class="s-item" data-v="${v.id}"><span class="moldura"><img src="${esc(mini(p))}" alt="" width="120" height="120" decoding="async"></span>
         <div><b>${esc(p.name.pt)}</b><small>${esc([vNome(v), v.sku].filter(Boolean).join(' · '))}</small><small>${brl(v.price)}${acabou ? ' · <em class="erro">sem estoque para essa quantidade</em>' : ''}</small></div>
         <div class="s-dir"><div class="qtd"><button type="button" data-menos aria-label="Menos">−</button><output>${i.q}</output><button type="button" data-mais aria-label="Mais">+</button></div><button type="button" class="rm" data-rm>Tirar</button></div></div>`;
     }).join('');
@@ -185,7 +187,7 @@
   if (dest.length < 9) dest = dest.concat(NS.products.filter(p => estoque(p) && !dest.includes(p))).slice(0, 9);
   dest = dest.slice(0, 9);
   const band = $('[data-bandeja]'), sel = $('.h-sel');
-  band.innerHTML = dest.map((p, i) => `<button type="button" class="slot" role="option" aria-selected="false" data-i="${i}" aria-label="${esc(p.name.pt)}"><img src="${esc(src(p))}" alt="" width="560" height="560"></button>`).join('');
+  band.innerHTML = dest.map((p, i) => `<button type="button" class="slot" role="option" aria-selected="false" data-i="${i}" aria-label="${esc(p.name.pt)}"><img src="${esc(mini(p))}" alt="" width="560" height="560" decoding="async"${i > 2 ? ' loading="lazy"' : ''}></button>`).join('');
   let hi = 0, hT, pausa = false;
   function mostra(i, anima) {
     hi = i; const p = dest[i];
@@ -211,7 +213,7 @@
   /* ---------- categorias ---------- */
   $('[data-cat-tiles]').innerHTML = NS.categories.map(c => {
     const p = dest.find(x => x.categories.includes(c.id)) || NS.products.find(x => x.categories.includes(c.id));
-    return `<a class="cat" href="#loja" data-cat-link="${esc(c.id)}"><span class="cat-f"><img src="${esc(src(p))}" alt="" width="560" height="560" loading="lazy"></span><b>${esc(c.name.pt)}</b></a>`;
+    return `<a class="cat" href="#loja" data-cat-link="${esc(c.id)}"><span class="cat-f"><img src="${esc(mini(p))}" alt="" width="560" height="560" loading="lazy" decoding="async"></span><b>${esc(c.name.pt)}</b></a>`;
   }).join('');
   $('[data-cat-tiles]').style.setProperty('--n', Math.min(NS.categories.length, 6));
   const menuCats = $('[data-menu-cats]');
@@ -235,7 +237,7 @@
       const h = p.handle.pt, v = vSel[h] || p.variants.find(x => +x.stock) || p.variants[0], e = estoque(p);
       const selo = !e ? '<span class="card-tag sem">Esgotada</span>' : e <= 1 ? '<span class="card-tag">Última unidade</span>' : e <= 2 ? '<span class="card-tag">Últimas unidades</span>' : '';
       return `<article class="card rev${e ? '' : ' esgotado'}" data-id="${esc(h)}">
-        <figure class="card-f" data-ver>${selo}<img src="${esc(src(p))}" alt="${esc(p.name.pt)}" width="520" height="520" loading="lazy"></figure>
+        <figure class="card-f" data-ver>${selo}<img src="${esc(mini(p))}" alt="${esc(p.name.pt)}" width="520" height="520" loading="lazy" decoding="async"></figure>
         <div class="card-i"><h3 data-ver>${esc(p.name.pt)}</h3><p class="f-cod">${esc(v.sku) || '&nbsp;'}</p>
           <div class="card-p"><b>${brl(v.price)}</b><small>${parc(+v.price)}</small></div>
           ${p.variants.length > 1 ? `<div class="card-v" role="radiogroup" aria-label="Opção">${p.variants.map(x => `<button type="button" role="radio" aria-checked="${x === v}" data-vid="${x.id}"${+x.stock ? '' : ' class="sem"'}>${esc(vNome(x))}</button>`).join('')}</div>` : ''}
